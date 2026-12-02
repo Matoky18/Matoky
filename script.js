@@ -223,8 +223,18 @@ if ('IntersectionObserver' in window) {
         '#project > h2, #project > p, #project > ul > li, ' +
         '#contact .phrasetitre > :is(h2, p), #contact .champ > :is(input, textarea), #contact .send'
     );
+    const mobileReveal = window.matchMedia('(width < 768px)');
+    const desktopContactTimers = new Map();
     let nextReveal = 0;
     const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(({ isIntersecting, target }) => {
+            if (!isIntersecting && desktopContactTimers.has(target)) {
+                window.clearTimeout(desktopContactTimers.get(target));
+                desktopContactTimers.delete(target);
+                target.classList.add('is-pending');
+            }
+        });
+
         const visibleElements = new Set(
             entries.filter(entry => entry.isIntersecting).map(entry => entry.target)
         );
@@ -235,9 +245,23 @@ if ('IntersectionObserver' in window) {
                 return;
             }
 
-            observer.unobserve(element);
+            const replayOnDesktop = !mobileReveal.matches && element.closest('#contact');
+            if (!replayOnDesktop) {
+                observer.unobserve(element);
+            } else if (desktopContactTimers.has(element)) {
+                return;
+            }
+
+            if (!mobileReveal.matches && !element.closest('#contact')) {
+                element.classList.remove('is-pending');
+                return;
+            }
+
             const delay = Math.max(0, nextReveal - now);
-            window.setTimeout(() => element.classList.remove('is-pending'), delay);
+            const timer = window.setTimeout(() => element.classList.remove('is-pending'), delay);
+            if (replayOnDesktop) {
+                desktopContactTimers.set(element, timer);
+            }
             nextReveal = now + delay + 500;
         });
     }, { threshold: 0.15 });
