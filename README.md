@@ -1,6 +1,6 @@
 # Matoky — Portfolio développeur web
 
-Portfolio personnel présentant mes compétences en développement web, mes réalisations et mon parcours. Le site propose une interface responsive en français et en anglais, un accès à mon CV et un formulaire de contact.
+Portfolio personnel présentant mes compétences en développement web et mes réalisations. Le site propose une interface responsive en français et en anglais, un accès à mon CV et un formulaire de contact.
 
 ## Démonstration
 
