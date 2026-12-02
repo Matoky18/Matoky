@@ -859,6 +859,16 @@ body.menu-active .menu-mobile a {
     #home .iconhome > a:nth-of-type(3) { --home-item-delay: 2.5s; }
     #home .iconhome > a:nth-of-type(4) { --home-item-delay: 3s; }
 
+    @media (width < 768px) {
+        .icon-menu {
+            animation: nav-fade-in 0.5s ease-out;
+        }
+
+        #home {
+            --home-fade-delay: 0.5s;
+        }
+    }
+
     @media (min-width: 768px) {
         #home {
             /* The last navigation item finishes its slide at 3.5s. */
