@@ -338,6 +338,47 @@ h1 {
 
 
 
+nav a[data-key="header.home"] { --nav-icon: url("./icon/nav-home.png"); }
+nav a[data-key="header.skills"] { --nav-icon: url("./icon/nav-skills.png"); }
+nav a[data-key="header.project"] { --nav-icon: url("./icon/nav-project.png"); }
+nav a[data-key="header.contact"] { --nav-icon: url("./icon/nav-contact.png"); }
+
+nav a:is([data-key="header.home"], [data-key="header.skills"],
+         [data-key="header.project"], [data-key="header.contact"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+nav a:is([data-key="header.home"], [data-key="header.skills"],
+         [data-key="header.project"], [data-key="header.contact"])::before {
+    content: "";
+    flex: none;
+    width: clamp(30px, 3vw, 38px);
+    aspect-ratio: 1;
+    background: var(--nav-icon) center / contain no-repeat;
+}
+
+#contact .send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+#home :is(.cv, .cv1)::before,
+#contact .send::before {
+    content: "";
+    flex: none;
+    width: 40px;
+    height: 28px;
+    background: url("./icon/download-cv.png") center / contain no-repeat;
+}
+
+#contact .send::before {
+    background-image: url("./icon/send-plane.png");
+}
+
 /* mobile */
 @media (max-width:767px) {
 
@@ -1027,14 +1068,19 @@ body.menu-active .menu-mobile a {
     }
 
 
+    header > .hirenav,
+    header > .lang {
+        color: inherit;
+        font-size: clamp(15px, 1vw, 25px);
+        font-weight: inherit;
+    }
+
     .hirenav {
         /* background: hotpink; */
         display: block;
         text-align: right;
         position: absolute;
-        font-size: clamp(15px,1vw,25px);
         right: clamp(25px,5vw,250px);
-        font-weight: 600 ;
 
     }
 
@@ -1043,7 +1089,6 @@ body.menu-active .menu-mobile a {
         display: flex;
         align-items: center;
         position: absolute;
-        font-size: clamp(15px,1vw,25px);
         display: flex;
         gap: 12.5px;
         align-items: center;
