@@ -216,33 +216,34 @@ itemProject.forEach(item=>
 
 
 
-// Révéler les compétences au défilement.
+// Révéler les compétences et les projets au défilement.
 if ('IntersectionObserver' in window) {
-    const skillElements = document.querySelectorAll(
-        '#Skills .hero-skill > h2, #Skills .hero-skill > p, #Skills .iconenfant'
+    const revealElements = document.querySelectorAll(
+        '#Skills .hero-skill > h2, #Skills .hero-skill > p, #Skills .iconenfant, ' +
+        '#project > h2, #project > p, #project > ul > li'
     );
-    let nextSkillReveal = 0;
-    const skillObserver = new IntersectionObserver((entries, observer) => {
-        const visibleSkills = new Set(
+    let nextReveal = 0;
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        const visibleElements = new Set(
             entries.filter(entry => entry.isIntersecting).map(entry => entry.target)
         );
         const now = performance.now();
 
-        skillElements.forEach(element => {
-            if (!visibleSkills.has(element)) {
+        revealElements.forEach(element => {
+            if (!visibleElements.has(element)) {
                 return;
             }
 
             observer.unobserve(element);
-            const delay = Math.max(0, nextSkillReveal - now);
+            const delay = Math.max(0, nextReveal - now);
             window.setTimeout(() => element.classList.remove('is-pending'), delay);
-            nextSkillReveal = now + delay + 500;
+            nextReveal = now + delay + 500;
         });
     }, { threshold: 0.15 });
 
-    skillElements.forEach(element => {
-        element.classList.add('skill-reveal', 'is-pending');
-        skillObserver.observe(element);
+    revealElements.forEach(element => {
+        element.classList.add('scroll-reveal', 'is-pending');
+        revealObserver.observe(element);
     });
 }
 

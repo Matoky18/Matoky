@@ -682,25 +682,28 @@ body.menu-active .menu-mobile a {
    
 
 @media (width < 768px) and (prefers-reduced-motion: no-preference) {
-    #Skills .skill-reveal {
+    .scroll-reveal {
         transition: opacity 0.5s ease-out, translate 0.5s ease-out;
     }
 
-    #Skills .skill-reveal.is-pending {
+    .scroll-reveal.is-pending {
         opacity: 0;
-        translate: var(--skill-start-x, 0px) var(--skill-start-y, 0px);
+        translate: var(--reveal-start-x, 0px) var(--reveal-start-y, 0px);
     }
 
-    #Skills .hero-skill > h2 {
-        --skill-start-y: 24px;
+    #Skills .hero-skill > h2,
+    #project > h2 {
+        --reveal-start-y: 24px;
     }
 
-    #Skills .iconenfant:nth-child(odd) {
-        --skill-start-x: 24px;
+    #Skills .iconenfant:nth-child(odd),
+    #project > ul > li:nth-child(odd) {
+        --reveal-start-x: 24px;
     }
 
-    #Skills .iconenfant:nth-child(even) {
-        --skill-start-x: -24px;
+    #Skills .iconenfant:nth-child(even),
+    #project > ul > li:nth-child(even) {
+        --reveal-start-x: -24px;
     }
 }
 
