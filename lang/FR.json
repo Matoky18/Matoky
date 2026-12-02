@@ -1,0 +1,40 @@
+{
+
+    "header" : {
+        "home": "Accueil",
+        "skills": "Compétence",
+        "project":"Projet",
+        "contact":"Contact",
+        "hire":"Contactez-moi",
+        "lang":"ENG"
+    },
+    "home" : {
+
+        "work":"Développeur Web",
+        "cv":"Télécharger CV"
+        
+    },
+    "Skill" : {
+        "titre":"Compétence",
+        "intro" : "Compétences techniques appliquées dans mes projets, couvrant développement front‑end, design UI/UX"
+        
+    },
+    "project" : {
+        "titre":"Mes projets",
+        "detail-projet-agence-digital" : "Une vitrine élégante pour une agence digitale. Services en création web, marketing et SEO, design minimaliste, témoignages clients et mise en avant d’expertise pour renforcer leur crédibilité et attirer de nouveaux partenaires.",
+        "detail-projet-electricien-julien" : "Landing page orientée conversion pour un électricien. Présentation des services, zones d'intervention et appel à l'action clair pour générer des demandes de devis.",
+        "detail-boutique-alpha-fitness" : "Un site vitrine dynamique présentant des équipements sportifs essentiels. Design moderne, produits phares mis en avant, avantages clairs et navigation fluide pour inspirer confiance et inciter à l’achat.",
+        "detail-projet-landing-plombier" : "Landing page professionnelle pour un artisan plombier. Structure pensée pour le référencement local et la prise de contact rapide avec une présentation claire des coordonnées",
+        "detail-projet-barbershop" : "Site vitrine moderne pour un barber shop avec mise en avant des prestations, galerie de coupes et réservation en ligne . Interface soignée et immersive pensée pour renforcer l’image de marque et faciliter la prise de rendez-vous."
+
+    },
+    "contact" : {
+        "titre":"Contact",
+        "phrase":"Parlons de vos idées ! Que ce soit pour un projet, une collaboration ou un simple échange, je serai ravi de vous lire.",
+        "send":"Envoyer",
+        "placeholder-name": "Entrer votre nom" ,
+        "placeholder-mail": "Entrer votre email" ,
+        "placeholder-message":"Partagez les détails de votre projet ou vos questions" 
+
+    }
+}
