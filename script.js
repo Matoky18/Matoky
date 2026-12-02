@@ -216,6 +216,36 @@ itemProject.forEach(item=>
 
 
 
+// Révéler les compétences au défilement.
+if ('IntersectionObserver' in window) {
+    const skillElements = document.querySelectorAll(
+        '#Skills .hero-skill > h2, #Skills .hero-skill > p, #Skills .iconenfant'
+    );
+    let nextSkillReveal = 0;
+    const skillObserver = new IntersectionObserver((entries, observer) => {
+        const visibleSkills = new Set(
+            entries.filter(entry => entry.isIntersecting).map(entry => entry.target)
+        );
+        const now = performance.now();
+
+        skillElements.forEach(element => {
+            if (!visibleSkills.has(element)) {
+                return;
+            }
+
+            observer.unobserve(element);
+            const delay = Math.max(0, nextSkillReveal - now);
+            window.setTimeout(() => element.classList.remove('is-pending'), delay);
+            nextSkillReveal = now + delay + 500;
+        });
+    }, { threshold: 0.15 });
+
+    skillElements.forEach(element => {
+        element.classList.add('skill-reveal', 'is-pending');
+        skillObserver.observe(element);
+    });
+}
+
 //gestion des item menu sur desktop
 if (window.innerWidth >= 768) {
 

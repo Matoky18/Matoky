@@ -681,6 +681,29 @@ body.menu-active .menu-mobile a {
     }
    
 
+@media (width < 768px) and (prefers-reduced-motion: no-preference) {
+    #Skills .skill-reveal {
+        transition: opacity 0.5s ease-out, translate 0.5s ease-out;
+    }
+
+    #Skills .skill-reveal.is-pending {
+        opacity: 0;
+        translate: var(--skill-start-x, 0px) var(--skill-start-y, 0px);
+    }
+
+    #Skills .hero-skill > h2 {
+        --skill-start-y: 24px;
+    }
+
+    #Skills .iconenfant:nth-child(odd) {
+        --skill-start-x: 24px;
+    }
+
+    #Skills .iconenfant:nth-child(even) {
+        --skill-start-x: -24px;
+    }
+}
+
 /* fin skills */ 
 
 
