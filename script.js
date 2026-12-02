@@ -224,8 +224,14 @@ if ('IntersectionObserver' in window) {
         '#contact .phrasetitre > :is(h2, p), #contact .champ > :is(input, textarea), #contact .send'
     );
     const mobileReveal = window.matchMedia('(width < 768px)');
+    const cardSelector = '#Skills .iconenfant, #project > ul > li';
+    const cardGroups = [
+        [...document.querySelectorAll('#Skills .iconenfant')],
+        [...document.querySelectorAll('#project > ul > li')]
+    ];
+    const queuedCards = new WeakSet();
     const desktopContactTimers = new Map();
-    let nextReveal = 0;
+    const nextRevealBySection = new WeakMap();
     const revealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(({ isIntersecting, target }) => {
             if (!isIntersecting && desktopContactTimers.has(target)) {
@@ -238,11 +244,34 @@ if ('IntersectionObserver' in window) {
         const visibleElements = new Set(
             entries.filter(entry => entry.isIntersecting).map(entry => entry.target)
         );
+        if (!mobileReveal.matches) {
+            // Flexbox centers cards of different heights on the same row.
+            cardGroups.forEach(cards => {
+                const visibleRowCenters = cards
+                    .filter(card => visibleElements.has(card))
+                    .map(card => card.offsetTop + card.offsetHeight / 2);
+
+                cards.forEach(card => {
+                    const center = card.offsetTop + card.offsetHeight / 2;
+                    if (visibleRowCenters.some(rowCenter => Math.abs(rowCenter - center) <= 2)) {
+                        visibleElements.add(card);
+                    }
+                });
+            });
+        }
+
         const now = performance.now();
 
         revealElements.forEach(element => {
             if (!visibleElements.has(element)) {
                 return;
+            }
+
+            if (!mobileReveal.matches && element.matches(cardSelector)) {
+                if (queuedCards.has(element)) {
+                    return;
+                }
+                queuedCards.add(element);
             }
 
             const replayOnDesktop = !mobileReveal.matches && element.closest('#contact');
@@ -252,17 +281,13 @@ if ('IntersectionObserver' in window) {
                 return;
             }
 
-            if (!mobileReveal.matches && element.closest('#Skills')) {
-                element.classList.remove('is-pending');
-                return;
-            }
-
-            const delay = Math.max(0, nextReveal - now);
+            const section = element.closest('section');
+            const delay = Math.max(0, (nextRevealBySection.get(section) ?? now) - now);
             const timer = window.setTimeout(() => element.classList.remove('is-pending'), delay);
             if (replayOnDesktop) {
                 desktopContactTimers.set(element, timer);
             }
-            nextReveal = now + delay + 500;
+            nextRevealBySection.set(section, now + delay + 500);
         });
     }, { threshold: 0.15 });
 
