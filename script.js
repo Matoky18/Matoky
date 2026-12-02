@@ -252,7 +252,7 @@ if ('IntersectionObserver' in window) {
                 return;
             }
 
-            if (!mobileReveal.matches && !element.closest('#contact')) {
+            if (!mobileReveal.matches && element.closest('#Skills')) {
                 element.classList.remove('is-pending');
                 return;
             }
