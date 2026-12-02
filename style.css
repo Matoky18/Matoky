@@ -686,23 +686,27 @@ body.menu-active .menu-mobile a {
         transition: opacity 0.5s ease-out, translate 0.5s ease-out;
     }
 
-    .scroll-reveal.is-pending {
+    .scroll-reveal.is-pending:not(:focus-within) {
         opacity: 0;
         translate: var(--reveal-start-x, 0px) var(--reveal-start-y, 0px);
     }
 
     #Skills .hero-skill > h2,
-    #project > h2 {
+    #project > h2,
+    #contact .phrasetitre > h2,
+    #contact .send {
         --reveal-start-y: 24px;
     }
 
     #Skills .iconenfant:nth-child(odd),
-    #project > ul > li:nth-child(odd) {
+    #project > ul > li:nth-child(odd),
+    #contact .champ > :nth-child(odd) {
         --reveal-start-x: 24px;
     }
 
     #Skills .iconenfant:nth-child(even),
-    #project > ul > li:nth-child(even) {
+    #project > ul > li:nth-child(even),
+    #contact .champ > :nth-child(even) {
         --reveal-start-x: -24px;
     }
 }

@@ -216,11 +216,12 @@ itemProject.forEach(item=>
 
 
 
-// Révéler les compétences et les projets au défilement.
+// Révéler les éléments de section au défilement.
 if ('IntersectionObserver' in window) {
     const revealElements = document.querySelectorAll(
         '#Skills .hero-skill > h2, #Skills .hero-skill > p, #Skills .iconenfant, ' +
-        '#project > h2, #project > p, #project > ul > li'
+        '#project > h2, #project > p, #project > ul > li, ' +
+        '#contact .phrasetitre > :is(h2, p), #contact .champ > :is(input, textarea), #contact .send'
     );
     let nextReveal = 0;
     const revealObserver = new IntersectionObserver((entries, observer) => {
