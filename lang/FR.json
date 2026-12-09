@@ -21,6 +21,7 @@
     },
     "project" : {
         "titre":"Mes projets",
+        "subtitle":"Une sélection de mes projets web, de la page vitrine à la boutique en ligne.",
         "detail-projet-agence-digital" : "Une vitrine élégante pour une agence digitale. Services en création web, marketing et SEO, design minimaliste, témoignages clients et mise en avant d’expertise pour renforcer leur crédibilité et attirer de nouveaux partenaires.",
         "detail-projet-electricien-julien" : "Landing page orientée conversion pour un électricien. Présentation des services, zones d'intervention et appel à l'action clair pour générer des demandes de devis.",
         "detail-boutique-alpha-fitness" : "Un site vitrine dynamique présentant des équipements sportifs essentiels. Design moderne, produits phares mis en avant, avantages clairs et navigation fluide pour inspirer confiance et inciter à l’achat.",
